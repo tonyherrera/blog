@@ -1,0 +1,4 @@
+git add .
+git commit -m "initial site"
+git remote add origin https://github.com/tonyherrera/blog.git
+git push -u origin main
