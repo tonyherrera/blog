@@ -1,0 +1,25 @@
+---
+layout: base.njk
+title: Blog
+---
+<section class="blog-listing">
+  <h1>Blog</h1>
+  {% set posts = collections.posts %}
+  {% if posts.length %}
+  <ul class="post-list">
+    {% for post in posts %}
+    <li>
+      <a href="{{ post.url }}">
+        <h2>{{ post.data.title }}</h2>
+        <time datetime="{{ post.date }}">{{ post.date | readableDate }}</time>
+        {% if post.data.description %}
+        <p>{{ post.data.description }}</p>
+        {% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No posts yet. Check back soon!</p>
+  {% endif %}
+</section>
